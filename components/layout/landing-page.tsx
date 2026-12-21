@@ -7,6 +7,7 @@ import {
   Send, AtSign, Brain, Inbox, Lock, Terminal,
   Loader2,
 } from "lucide-react"
+import { startInstagramLogin } from "@/lib/instagram-login"
 
 const TELEGRAM_URL = "https://t.me/instagramautomationp8"
 const GITHUB_URL = "https://github.com/ayuuxh2/insta-p8"
@@ -21,12 +22,6 @@ export function LandingPage() {
       .then(d => { if (typeof d.stargazers_count === "number") setStars(d.stargazers_count) })
       .catch(() => {})
   }, [])
-
-  const handleLogin = () => {
-    // Instagram Business Login (Instagram API with Instagram Login). client_id must be the
-    // Instagram app ID from the Instagram product page, not the parent Meta app ID.
-    window.location.href = `https://www.instagram.com/oauth/authorize?enable_fb_login=0&force_authentication=1&client_id=${process.env.NEXT_PUBLIC_INSTAGRAM_APP_ID}&redirect_uri=${process.env.NEXT_PUBLIC_INSTAGRAM_REDIRECT_URI}&response_type=code&scope=instagram_business_basic%2Cinstagram_business_manage_messages%2Cinstagram_business_manage_comments`
-  }
 
   const handleTestLogin = () => {
     localStorage.setItem("ig_user_id", "9999999999")
@@ -79,7 +74,7 @@ export function LandingPage() {
             </button>
           )}
           <button
-            onClick={handleLogin}
+            onClick={startInstagramLogin}
             className="font-mono-ui text-xs font-bold bg-white text-black rounded-full px-4 py-1.5 hover:bg-[#ffe14d] transition-colors"
           >
             Log in
@@ -109,7 +104,7 @@ export function LandingPage() {
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <button
-                onClick={handleLogin}
+                onClick={startInstagramLogin}
                 className="group flex items-center gap-2 bg-[#ffe14d] text-black font-mono-ui text-sm font-bold px-7 py-4 rounded-full hover:scale-[1.03] active:scale-[0.98] transition-transform"
               >
                 Connect Instagram

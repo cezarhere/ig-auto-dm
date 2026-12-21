@@ -43,7 +43,14 @@ export async function GET(request: NextRequest) {
             .order("created_at", { ascending: false })
             .limit(5)
 
-        const results = await Promise.all([automationsQuery, activeQuery, audienceQuery, sentQuery, recentQuery])
+        // 6. When the Instagram login runs out
+        const loginQuery = supabase
+            .from("users")
+            .select("token_expires_at")
+            .eq("id", userId)
+            .maybeSingle()
+
+        const results = await Promise.all([automationsQuery, activeQuery, audienceQuery, sentQuery, recentQuery, loginQuery])
         const failed = results.find(result => result.error)
         if (failed?.error) throw failed.error
         const [
@@ -52,6 +59,7 @@ export async function GET(request: NextRequest) {
             { count: audienceCount },
             { count: messagesSentCount },
             { data: recentMessages },
+            { data: login },
         ] = results
 
         return NextResponse.json({
@@ -61,7 +69,8 @@ export async function GET(request: NextRequest) {
                 audienceReached: audienceCount || 0,
                 messagesSent: messagesSentCount || 0,
             },
-            recentActivity: recentMessages || []
+            recentActivity: recentMessages || [],
+            loginExpiresAt: login?.token_expires_at ?? null
         })
     } catch (error) {
         console.error("[v0] Dashboard Stats error:", error)
