@@ -22,6 +22,7 @@ export interface QuickReply {
 export interface SendResult {
   ok: boolean
   id?: string
+  recipientId?: string
   error?: any
 }
 
@@ -38,7 +39,7 @@ async function post(path: string, token: string, body: any): Promise<SendResult>
       console.error(`[ig-api] ${path} failed:`, JSON.stringify(json.error))
       return { ok: false, error: json.error || `HTTP ${res.status}` }
     }
-    return { ok: true, id: json.id || json.message_id }
+    return { ok: true, id: json.id || json.message_id, recipientId: json.recipient_id }
   } catch (e) {
     console.error(`[ig-api] ${path} network error:`, e)
     return { ok: false, error: e }
